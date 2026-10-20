@@ -6,7 +6,7 @@ import numpy as np
 import onnxruntime as ort
 
 from models.scrfd import SCRFD
-from utils.general import draw_axis, draw_cube
+from utils.draw import draw_axis, draw_cube
 
 
 class HeadPoseONNX:

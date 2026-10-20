@@ -11,7 +11,8 @@ import torch
 from torchvision import transforms
 
 from models import get_model, SCRFD
-from utils.general import compute_euler_angles_from_rotation_matrices, draw_cube, draw_axis
+from utils.draw import draw_axis, draw_cube
+from utils.general import compute_euler_angles_from_rotation_matrices
 
 warnings.filterwarnings("ignore")
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(message)s', datefmt='%Y-%m-%d %H:%M:%S')
@@ -129,9 +130,7 @@ def main(params):
                 logging.info('Head pose estimation: %.2f ms' % ((time.time() - start) * 1000))
 
                 euler = np.degrees(compute_euler_angles_from_rotation_matrices(rotation_matrix))
-                p_pred_deg = euler[:, 0].cpu()
-                y_pred_deg = euler[:, 1].cpu()
-                r_pred_deg = euler[:, 2].cpu()
+                p_pred_deg, y_pred_deg, r_pred_deg = euler[0].tolist()
 
                 if args.draw_type == "cube":
                     draw_cube(
